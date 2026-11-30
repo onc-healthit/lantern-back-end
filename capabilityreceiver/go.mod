@@ -7,6 +7,6 @@ require (
 	github.com/onc-healthit/lantern-back-end/endpointmanager v0.0.0-20261019233240-ff70df3c1c9c
 	github.com/onc-healthit/lantern-back-end/lanternmq v0.0.0-20261019233240-ff70df3c1c9c
 	github.com/pkg/errors v0.9.1
-	github.com/sirupsen/logrus v1.8.1
+	github.com/sirupsen/logrus v1.8.3
 	github.com/spf13/viper v1.10.1
 )
