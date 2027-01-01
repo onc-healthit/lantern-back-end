@@ -101,7 +101,11 @@ func (tc *TestClient) Close() {
 }
 
 func testingHTTPClient(handler http.Handler) (*http.Client, func()) {
-	s := httptest.NewTLSServer(handler)
+	// Go 1.22+ servers reject TLS 1.0/1.1 unless MinVersion is set explicitly. Several tests
+	// (e.g. capabilityquerier TLS version detection) need to negotiate these older versions.
+	s := httptest.NewUnstartedServer(handler)
+	s.TLS = &tls.Config{MinVersion: tls.VersionTLS10}
+	s.StartTLS()
 
 	cli := &http.Client{
 		Transport: &http.Transport{

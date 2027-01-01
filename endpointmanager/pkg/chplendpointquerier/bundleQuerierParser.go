@@ -71,7 +71,7 @@ func queryAndParseBundle(CHPLURL string, errorFilePath string, listSource string
 	respBody, err := helpers.QueryEndpointList(CHPLURL)
 	if err != nil {
 		errMsg := classifyNetworkError(err)
-		log.Errorf(errMsg)
+		log.Error(errMsg)
 		AppendQueryError(errorFilePath, listSource, errMsg)
 		return nil, false
 	}
