@@ -1,0 +1,14 @@
+version: "2"
+linters:
+  exclusions:
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+  settings:
+    staticcheck:
+      checks: ["all", "-ST*", "-QF*"]
+formatters:
+  enable:
+    - gofmt
